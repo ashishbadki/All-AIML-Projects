@@ -1,0 +1,172 @@
+Project 1 — NumPy-less Scientific Computing & Machine Learning Engine
+Project 1 · Mathematical mastery
+ Intermediate → Advanced
+
+
+
+
+
+11
+
+
+
+
+Project name: MathForge — Build Your Own Scientific Computing & ML Library
+1. What are you building?
+You will build your own Python library that performs mathematical and machine learning operations.
+
+Think of a simplified combination of:
+- NumPy
+- SciPy
+- Scikit-learn
+- A statistical analysis library
+But here is the challenge:
+
+You must implement the fundamental algorithms yourself before using existing libraries.
+
+For example, instead of directly calling:
+np.dot(A, B)
+
+
+You will implement matrix multiplication yourself.
+
+Instead of:
+model.fit(X, y)
+
+
+You will implement gradient descent and model training yourself.
+
+Instead of:
+PCA(n_components=2)
+
+
+You will implement PCA using eigenvalues or SVD.
+2. Modules you will build
+Module A — Linear Algebra Engine
+Feature	Concepts tested
+Vector operations	Vectors, dot products
+Matrix operations	Matrix multiplication
+Matrix decomposition	Eigenvalues, eigenvectors
+Matrix transformations	Linear transformations
+Orthogonality checker	Orthogonality, vector spaces
+Matrix norm calculator	Matrix norms
+PCA implementation	SVD, eigenvectors, dimensionality reduction
+Module B — Calculus Engine
+
+Build functions that calculate:
+- Numerical derivatives.
+- Partial derivatives.
+- Gradients.
+- Jacobians.
+- Hessians.
+- Chain rule.
+- Multivariable derivatives.
+Add automatic differentiation using computational graphs.
+
+For example:
+\[
+f(x,y)=x^2+3xy+y^2
+\]
+
+Your engine should calculate:
+\[
+\nabla f =
+\begin{bmatrix}
+2x+3y\\
+3x+2y
+\end{bmatrix}
+\]
+
+Then compare your analytical gradients against numerical approximations.
+
+Module C — Probability and Statistics Engine
+
+Implement:
+- Probability calculations.
+- Conditional probability.
+- Bayes theorem.
+- Random variable simulations.
+- Normal, Bernoulli, Binomial and Poisson distributions.
+- Expected value.
+- Variance and covariance.
+- Correlation.
+- Sampling.
+- Confidence intervals.
+- Hypothesis testing.
+- Maximum Likelihood Estimation.
+- Bayesian inference.
+Example challenge:
+
+Generate 100,000 random samples from a normal distribution and verify whether the empirical mean and variance approach their theoretical values.
+
+Module D — Information Theory Engine
+
+Implement:
+Feature	Mathematical concept
+Entropy calculator	Entropy
+Cross-entropy calculator	Cross entropy
+KL divergence	Distribution divergence
+Mutual information	Statistical dependence
+Information gain	Decision tree splitting
+Huffman encoder	Compression and coding
+One interesting experiment:
+
+Calculate the information gain of different features in a classification dataset and identify which feature provides the most useful information.
+
+Module E — Optimization Engine
+
+Implement:
+- Batch Gradient Descent.
+- Stochastic Gradient Descent.
+- Mini-batch Gradient Descent.
+- Momentum.
+- Adaptive learning rates.
+- L1 and L2 regularization.
+- Convex optimization examples.
+- Constrained optimization.
+- Lagrange multipliers.
+- Numerical stability checks.
+For example, implement gradient descent for:
+\[
+f(x,y)=x^2+4y^2
+\]
+
+Visualize how different learning rates affect convergence.
+3. Build ML algorithms using your engine
+This is where everything connects.
+
+Implement:
+1. Linear Regression.
+2. Logistic Regression.
+3. KNN.
+4. Naive Bayes.
+5. Decision Tree.
+6. PCA.
+7. K-Means clustering.
+Don't use Scikit-learn for the core implementation.
+
+Use it only to compare your results.
+4. Final application
+community.plotly.com
+
+
+Build an interactive dashboard where users can:
+- Enter mathematical functions.
+- Visualize gradients.
+- Observe optimization.
+- Explore probability distributions.
+- Visualize PCA.
+- Compare ML algorithms.
+- Understand model convergence.
+Recommended technology:
+
+Python, NumPy (for benchmarking), Matplotlib, SciPy (for verification), Streamlit, Pytest.
+5. What will you master?
+Phase 1 coverage
+Phase	Coverage
+Linear Algebra	Very high
+Calculus	Very high
+Probability & Statistics	Very high
+Information Theory	Very high
+Optimization	Very high
+You will understand not just what mathematical operations do, but why ML algorithms work.
