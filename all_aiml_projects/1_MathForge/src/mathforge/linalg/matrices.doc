@@ -1,0 +1,46 @@
+
+## Matrix Engine
+
+MathForge provides a pure-Python Matrix implementation for
+scientific computing and linear algebra.
+
+### Features
+
+- Matrix construction and validation
+- Immutable tuple-based storage
+- Matrix arithmetic
+- Matrix and vector multiplication
+- Transpose, trace, identity and zero matrices
+- Determinant and inverse
+- Rank, RREF and echelon form
+- LU decomposition
+- QR decomposition
+- Symmetric eigenvalue decomposition
+- Singular Value Decomposition
+- Operator overloading
+- Approximate matrix equality
+
+### Usage
+
+```python
+from mathforge import Matrix
+
+A = Matrix([
+    [1, 2],
+    [3, 4],
+])
+
+B = Matrix.identity(2)
+
+print(A + B)
+print(A @ B)
+print(A.transpose())
+print(A.determinant())
+print(A.inverse())
+print(A.rank())
+```
+
+### Implementation
+
+Core matrix operations are implemented using
+standard Python without NumPy, SciPy or Scikit-learn.

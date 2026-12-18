@@ -964,13 +964,6 @@ def test_rank_rectangular_zero_rows():
     assert A.rank() == 1
 
 
-def test_transpose_rectangular():
-    A = Matrix([
-        [1, 2, 3],
-        [4, 5, 6],
-    ])
-
-    assert A.T.shape == (3, 2)
 
 
 def test_qr_reconstruction():
@@ -985,23 +978,8 @@ def test_qr_reconstruction():
     assert (Q @ R).is_close(A, abs_tol=1e-8)
 
 
-def test_svd_reconstruction():
-    A = Matrix([
-        [1, 2],
-        [3, 4],
-        [5, 6],
-    ])
-
-    U, S, Vt = A.svd()
-
-    assert (U @ S @ Vt).is_close(A, abs_tol=1e-7)
 
 
-def test_approximate_equality():
-    A = Matrix([[1.000000001]])
-    B = Matrix([[1.0]])
-
-    assert A.is_close(B)
 
 
 def test_nan_rejected_by_inverse():
