@@ -1,18 +1,39 @@
 # MathForge
 
-MathForge is a pure-Python mathematics and scientific-computing library. Its core implementations use the standard library only; it does not depend on NumPy, SciPy, or machine-learning frameworks.
+MathForge is a pure-Python mathematics and scientific-computing library. Its core implementations use the standard library only; it does not depend on NumPy, SciPy, or machine-learning frameworks. Version 1.0.0 requires Python 3.11 or later.
 
-MathForge targets Python 3.11+ and is released as version 1.0.0.
+The documentation source and deployment workflow live in this project. Build the website locally with `zensical serve`; the GitHub Pages workflow publishes it after GitHub Pages is configured to use GitHub Actions. The repository is [ashishbadki/All-AIML-Projects](https://github.com/ashishbadki/All-AIML-Projects).
+
+## Documentation
+
+- [Read the documentation in this checkout](docs/index.md)
+- [Browse the documentation source on GitHub](https://github.com/ashishbadki/All-AIML-Projects/tree/main/all_aiml_projects/1_MathForge/docs)
+
+The Pages deployment target is configured, but this README deliberately does not claim a live Pages URL before the workflow has run successfully.
 
 ## Installation
 
-For local development, create and activate a virtual environment, then install the project in editable mode:
+The repository does not establish that a PyPI package has been published. Install a checkout in editable mode:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+git clone https://github.com/ashishbadki/All-AIML-Projects.git
+Set-Location All-AIML-Projects\all_aiml_projects\1_MathForge
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .
 ```
 
-## Features
+For development tools, use `-e ".[dev]"`. See the [installation guide](docs/getting-started/installation.md) and [verification guide](docs/getting-started/verification.md).
+
+## Quick start
+
+```python
+from mathforge.linalg import Matrix, Vector, solve
+
+solution = solve(Matrix([[3, 1], [1, 2]]), Vector([9, 8]))
+print(solution.values)  # (2.0, 3.0)
+```
+
+## Capabilities
 
 - Linear algebra: immutable vectors and matrices, decompositions, symmetric eigenproblems, SVD, pseudoinverse, least squares, projections and iterative linear solvers.
 - Calculus: limits, symbolic and numerical differentiation, finite differences, integration, multivariable derivatives and basic optimization.
@@ -25,7 +46,7 @@ For local development, create and activate a virtual environment, then install t
 - Computational geometry: 2D/3D points, polygon algorithms, hulls and intersections.
 - Information theory and lossless compression: entropy measures, RLE, Huffman and LZW.
 
-## Examples
+## More examples
 
 ```python
 from mathforge.linalg import Matrix, Vector, solve
@@ -47,12 +68,15 @@ test = one_sample_t_test([1.1, 1.2, 0.9, 1.0], population_mean=0.0)
 
 All numerical algorithms require finite values and validate dimensions and relevant mathematical constraints. Inference routines document their model assumptions in their docstrings.
 
+Read the [tutorials](docs/tutorials/index.md), [module guide](docs/modules/index.md), and generated [API reference](docs/api/index.md) for real import paths, algorithms, limitations, and examples.
+
 ## Testing and quality checks
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest
 .\.venv\Scripts\python.exe -m ruff check src tests
 .\.venv\Scripts\python.exe -m mypy src
+.\.venv\Scripts\zensical.exe build --clean --strict
 ```
 
 ## Building a release
@@ -66,6 +90,10 @@ wheel in a clean environment with `pip install --no-deps dist\mathforge-1.0.0-py
 
 ## Development
 
-Use the `src` layout and retain the public API of existing modules. New mathematical features should include validation, a meaningful docstring, focused unit tests, and no core dependency on third-party numerical packages. See [the development checklist](docs/development_checklist.md) for the completed-module audit.
+Use the `src` layout and retain the public API of existing modules. New mathematical features should include validation, a meaningful docstring, focused unit tests, and no core dependency on third-party numerical packages. See the [contribution guide](docs/development/contributing.md), [development setup](docs/development/development-setup.md), and [development checklist](docs/development_checklist.md).
 
-See the [API reference](docs/api_reference.md), [architecture](docs/architecture.md), and [numerical limitations](docs/mathematics.md) for release documentation.
+See the legacy [API summary](docs/api_reference.md), [architecture](docs/architecture.md), and [numerical limitations](docs/mathematics.md) for release documentation.
+
+## License
+
+The project metadata declares an MIT license. This checkout does not contain a standalone license text; see the [license note](docs/about/license.md) before redistribution.
