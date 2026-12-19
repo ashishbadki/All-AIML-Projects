@@ -5,8 +5,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mathforge"
-version = "0.1.0"
-description = "A pure Python scientific computing and machine learning library"
+version = "1.0.0"
+description = "A pure-Python mathematics and scientific computing library"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
@@ -17,13 +17,12 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = [
+    "build",
+    "mypy",
     "pytest",
     "pytest-cov",
+    "ruff",
     "hypothesis",
-    "numpy",
-    "scipy",
-    "matplotlib",
-    "streamlit"
 ]
 
 [tool.setuptools.packages.find]

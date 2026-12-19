@@ -915,6 +915,106 @@ def bfgs(
     raise ConvergenceError(f"BFGS did not converge within {count} iterations.")
 
 
+def nesterov_accelerated_gradient(
+    objective: Objective,
+    gradient: GradientFunction,
+    initial_point: Sequence[float],
+    *,
+    learning_rate: float = 0.01,
+    momentum_coefficient: float = 0.9,
+    tolerance: float = 1e-6,
+    max_iterations: int = 10_000,
+) -> OptimizationResult:
+    """Minimize a differentiable objective using Nesterov look-ahead momentum."""
+    point, rate, tol, count = _validate_optimizer_inputs(
+        initial_point, learning_rate, tolerance, max_iterations
+    )
+    _evaluate_objective(objective, point)
+    _evaluate_gradient(gradient, point)
+    coefficient = _real(momentum_coefficient, "momentum_coefficient")
+    if not 0.0 <= coefficient < 1.0:
+        raise InvalidInputError("momentum_coefficient must be in [0, 1).")
+    velocity = tuple(0.0 for _ in point)
+    history = [_evaluate_objective(objective, point)]
+    for iteration in range(1, count + 1):
+        look_ahead = _add(point, _scale(velocity, coefficient))
+        grad = _evaluate_gradient(gradient, look_ahead)
+        velocity = _subtract(_scale(velocity, coefficient), _scale(grad, rate))
+        point = _add(point, velocity)
+        value = _evaluate_objective(objective, point)
+        history.append(value)
+        gradient_norm = _norm(_evaluate_gradient(gradient, point))
+        if gradient_norm <= tol or _norm(velocity) <= tol:
+            return OptimizationResult(point, value, iteration, True, "nesterov", gradient_norm, tuple(history))
+    raise ConvergenceError(f"Nesterov accelerated gradient did not converge within {count} iterations.")
+
+
+def coordinate_descent(
+    objective: Objective,
+    initial_point: Sequence[float],
+    *,
+    step_size: float = 0.1,
+    tolerance: float = 1e-6,
+    max_iterations: int = 10_000,
+) -> OptimizationResult:
+    """Minimize by greedily trying positive and negative moves along each axis."""
+    if not callable(objective):
+        raise InvalidInputError("objective must be callable.")
+    point, step, tol, count = _vector(initial_point, "initial_point"), _positive(step_size, "step_size"), _positive(tolerance, "tolerance"), _iterations(max_iterations)
+    value, history = _evaluate_objective(objective, point), [_evaluate_objective(objective, point)]
+    for iteration in range(1, count + 1):
+        previous = point
+        for index in range(len(point)):
+            candidates = []
+            for direction in (-1.0, 1.0):
+                candidate = list(point)
+                candidate[index] += direction * step
+                candidates.append((tuple(candidate), _evaluate_objective(objective, tuple(candidate))))
+            next_point, candidate_value = min(candidates, key=lambda item: item[1])
+            if candidate_value < value:
+                point, value = next_point, candidate_value
+        history.append(value)
+        if _norm(_subtract(point, previous)) <= tol:
+            gradient = _finite_difference_gradient(objective, point)
+            return OptimizationResult(point, value, iteration, True, "coordinate_descent", _norm(gradient), tuple(history))
+        step *= 0.99
+    raise ConvergenceError(f"Coordinate descent did not converge within {count} iterations.")
+
+
+def newton_optimization(
+    objective: Objective,
+    gradient: GradientFunction,
+    hessian: Callable[[Vector], Sequence[Sequence[float]]],
+    initial_point: Sequence[float],
+    *,
+    tolerance: float = 1e-6,
+    max_iterations: int = 100,
+) -> OptimizationResult:
+    """Minimize using Newton steps with backtracking; Hessian must be nonsingular."""
+    point, _, tol, count = _validate_optimizer_inputs(initial_point, 1.0, tolerance, max_iterations)
+    _evaluate_objective(objective, point)
+    _evaluate_gradient(gradient, point)
+    if not callable(hessian):
+        raise InvalidInputError("hessian must be callable.")
+    history = [_evaluate_objective(objective, point)]
+    for iteration in range(1, count + 1):
+        grad = _evaluate_gradient(gradient, point)
+        if _norm(grad) <= tol:
+            return OptimizationResult(point, history[-1], iteration - 1, True, "newton", _norm(grad), tuple(history))
+        matrix = _matrix(hessian(point), "hessian")
+        if len(matrix) != len(point) or any(len(row) != len(point) for row in matrix):
+            raise InvalidInputError("hessian must be a square matrix matching initial_point.")
+        try:
+            direction = _scale(conjugate_gradient(matrix, _scale(grad, -1.0), tolerance=tol).solution, 1.0)
+        except (InvalidInputError, ConvergenceError) as exc:
+            raise InvalidInputError("hessian must be symmetric positive definite near the solution.") from exc
+        step = backtracking_line_search(objective, point, direction, grad)
+        next_point = _add(point, _scale(direction, step))
+        point = next_point
+        history.append(_evaluate_objective(objective, point))
+    raise ConvergenceError(f"Newton optimization did not converge within {count} iterations.")
+
+
 __all__ = [
     "ConvergenceError",
     "InvalidInputError",
@@ -926,12 +1026,15 @@ __all__ = [
     "backtracking_line_search",
     "bfgs",
     "conjugate_gradient",
+    "coordinate_descent",
     "euler",
     "gauss_seidel",
     "gradient_descent",
     "heun",
     "jacobi",
     "momentum",
+    "nesterov_accelerated_gradient",
+    "newton_optimization",
     "penalty_method",
     "projected_gradient_descent",
     "rmsprop",

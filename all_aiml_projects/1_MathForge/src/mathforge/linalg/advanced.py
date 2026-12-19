@@ -275,6 +275,44 @@ def condition_number(A: Matrix, *, tol: float = DEFAULT_TOL) -> float:
     return math.inf if smallest <= tol * singular[0] else singular[0] / smallest
 
 
+def cholesky_decomposition(A: Matrix, *, tol: float = DEFAULT_TOL) -> Matrix:
+    """Return lower-triangular ``L`` such that ``A = L @ L.T``.
+
+    The input must be a finite real, symmetric positive-definite matrix.
+    """
+    tol = _tol(tol)
+    data = _finite_matrix(A)
+    size = len(data)
+    if len(data[0]) != size:
+        raise ValueError("Cholesky decomposition requires a square matrix")
+    if any(abs(data[i][j] - data[j][i]) > tol for i in range(size) for j in range(i)):
+        raise ValueError("Cholesky decomposition requires a symmetric matrix")
+    lower = [[0.0] * size for _ in range(size)]
+    for i in range(size):
+        for j in range(i + 1):
+            residual = data[i][j] - math.fsum(lower[i][k] * lower[j][k] for k in range(j))
+            if i == j:
+                if residual <= tol:
+                    raise ValueError("matrix must be positive definite")
+                lower[i][j] = math.sqrt(residual)
+            else:
+                lower[i][j] = residual / lower[j][j]
+    return Matrix(lower)
+
+
+def symmetric_eigendecomposition(A: Matrix, *, tol: float = DEFAULT_TOL) -> tuple[tuple[float, ...], Matrix]:
+    """Return descending eigenvalues and orthonormal eigenvectors for symmetric ``A``."""
+    tol = _tol(tol)
+    data = _finite_matrix(A)
+    size = len(data)
+    if len(data[0]) != size:
+        raise ValueError("eigendecomposition requires a square matrix")
+    if any(abs(data[i][j] - data[j][i]) > tol for i in range(size) for j in range(i)):
+        raise ValueError("eigendecomposition requires a symmetric matrix")
+    values, vectors = _jacobi_symmetric(data, tol)
+    return tuple(values), Matrix([[vectors[column][row] for column in range(size)] for row in range(size)])
+
+
 def _jacobi_symmetric(data: list[list[float]], tol: float) -> tuple[list[float], list[list[float]]]:
     """Eigenpairs of a real symmetric matrix using Jacobi rotations."""
     n = len(data)

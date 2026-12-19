@@ -1,5 +1,6 @@
-from mathforge.linalg import Vector
-from mathforge.linalg.matrices import Matrix
+"""MathForge: pure-Python mathematics and scientific computing."""
+
+from .linalg import Matrix, Vector
 
 __all__ = [
     "Matrix",
