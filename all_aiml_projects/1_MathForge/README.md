@@ -1,5 +1,7 @@
 # MathForge
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 MathForge is a pure-Python mathematics and scientific-computing library. Its core implementations use the standard library only; it does not depend on NumPy, SciPy, or machine-learning frameworks. Version 1.0.0 requires Python 3.11 or later.
 
 The documentation source and deployment workflow live in this project. Build the website locally with `zensical serve`; the GitHub Pages workflow publishes it after GitHub Pages is configured to use GitHub Actions. The repository is [ashishbadki/All-AIML-Projects](https://github.com/ashishbadki/All-AIML-Projects).
@@ -19,7 +21,7 @@ The repository does not establish that a PyPI package has been published. Instal
 git clone https://github.com/ashishbadki/All-AIML-Projects.git
 Set-Location All-AIML-Projects\all_aiml_projects\1_MathForge
 py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\python.exe -m ruff check src tests scripts benchmarks
 ```
 
 For development tools, use `-e ".[dev]"`. See the [installation guide](docs/getting-started/installation.md) and [verification guide](docs/getting-started/verification.md).
@@ -74,8 +76,10 @@ Read the [tutorials](docs/tutorials/index.md), [module guide](docs/modules/index
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest
-.\.venv\Scripts\python.exe -m ruff check src tests
+.\.venv\Scripts\python.exe -m ruff check src tests scripts benchmarks
 .\.venv\Scripts\python.exe -m mypy src
+.\.venv\Scripts\python.exe scripts\validate_examples.py
+.\.venv\Scripts\python.exe scripts\api_coverage.py --check
 .\.venv\Scripts\zensical.exe build --clean --strict
 ```
 
@@ -85,8 +89,10 @@ Read the [tutorials](docs/tutorials/index.md), [module guide](docs/modules/index
 .\.venv\Scripts\python.exe -m build
 ```
 
-This produces a source distribution and universal wheel in `dist/`. Validate a
-wheel in a clean environment with `pip install --no-deps dist\mathforge-1.0.0-py3-none-any.whl`.
+This produces a source distribution and universal wheel in `dist/`. Validate
+them with `.\.venv\Scripts\python.exe scripts\verify_distribution.py dist`; the verifier
+also installs the wheel in a new temporary virtual environment and exercises
+representative public APIs.
 
 ## Development
 
@@ -94,6 +100,10 @@ Use the `src` layout and retain the public API of existing modules. New mathemat
 
 See the legacy [API summary](docs/api_reference.md), [architecture](docs/architecture.md), and [numerical limitations](docs/mathematics.md) for release documentation.
 
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, mathematical correctness expectations, checks, and pull-request guidance. Community participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## License
 
-The project metadata declares an MIT license. This checkout does not contain a standalone license text; see the [license note](docs/about/license.md) before redistribution.
+MathForge is licensed under the [MIT License](LICENSE). Copyright (c) 2026 Ashish Badki. See [LICENSE-STATUS.md](LICENSE-STATUS.md) for the implementation status.

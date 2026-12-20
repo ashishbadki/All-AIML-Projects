@@ -1,0 +1,11 @@
+# Pinned quality and documentation tools used by MathForge GitHub Actions.
+build==1.6.1
+hypothesis==6.177.1
+mkdocstrings-python==2.0.11
+mypy==2.5.0
+pip==26.3.1
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.17.8
+setuptools==84.2.1
+zensical==0.1.7

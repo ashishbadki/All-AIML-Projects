@@ -167,6 +167,7 @@ def basis(vectors: Sequence[Vector], *, tol: float = DEFAULT_TOL) -> tuple[Vecto
 
 
 def dimension(vectors: Sequence[Vector], *, tol: float = DEFAULT_TOL) -> int:
+    """Return the dimension of the span of the supplied vectors."""
     return len(basis(vectors, tol=tol))
 
 
@@ -235,6 +236,7 @@ def gram_schmidt(vectors: Sequence[Vector], *, tol: float = DEFAULT_TOL,
 
 
 def orthonormal_basis(vectors: Sequence[Vector], *, tol: float = DEFAULT_TOL) -> tuple[Vector, ...]:
+    """Return an orthonormal basis for the span of the supplied vectors."""
     return gram_schmidt(vectors, tol=tol)
 
 

@@ -570,6 +570,7 @@ class Expr:
 
 
 def as_expr(value: object) -> Expr:
+    """Convert a real constant or existing expression to an ``Expr``."""
     if isinstance(value, Expr):
         return value
     if isinstance(value, bool) or not isinstance(value, (int, float)):
@@ -578,6 +579,7 @@ def as_expr(value: object) -> Expr:
 
 
 def variable(name: str = "x") -> Expr:
+    """Create a symbolic variable with a valid Python identifier name."""
     if not isinstance(name, str) or not name.isidentifier():
         raise InvalidInputError("Variable name must be a valid identifier.")
     return Expr("variable", (name,))
@@ -600,26 +602,32 @@ def _function(name: str, value: object) -> Expr:
 
 
 def sin(value: object) -> Expr:
+    """Create a symbolic sine expression."""
     return _function("sin", value)
 
 
 def cos(value: object) -> Expr:
+    """Create a symbolic cosine expression."""
     return _function("cos", value)
 
 
 def tan(value: object) -> Expr:
+    """Create a symbolic tangent expression."""
     return _function("tan", value)
 
 
 def exp(value: object) -> Expr:
+    """Create a symbolic exponential expression."""
     return _function("exp", value)
 
 
 def log(value: object) -> Expr:
+    """Create a symbolic natural-logarithm expression."""
     return _function("log", value)
 
 
 def sqrt(value: object) -> Expr:
+    """Create a symbolic square-root expression."""
     return _function("sqrt", value)
 
 

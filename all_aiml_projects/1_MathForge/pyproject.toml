@@ -1,6 +1,6 @@
 
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -10,10 +10,16 @@ description = "A pure-Python mathematics and scientific computing library"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
+license-files = ["LICENSE"]
 authors = [
-    { name = "MathForge Developer" }
+    { name = "Ashish Badki" }
 ]
 dependencies = []
+
+[project.urls]
+Repository = "https://github.com/ashishbadki/All-AIML-Projects"
+Issues = "https://github.com/ashishbadki/All-AIML-Projects/issues"
+Changelog = "https://github.com/ashishbadki/All-AIML-Projects/blob/main/all_aiml_projects/1_MathForge/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = [

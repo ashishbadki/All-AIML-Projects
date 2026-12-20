@@ -1,0 +1,23 @@
+name: MathForge documentation issue
+description: Report incorrect, missing, or unclear MathForge documentation.
+title: "[MathForge docs]: "
+labels: ["documentation", "mathforge"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Documentation page or source location
+      placeholder: "docs/tutorials/vectors.md"
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What is unclear or incorrect?
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Suggested correction
+      description: Include a verified import, code example, output, or source reference when applicable.

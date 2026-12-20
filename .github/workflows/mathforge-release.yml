@@ -1,0 +1,96 @@
+﻿name: MathForge release
+
+on:
+  push:
+    tags: ["mathforge-v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing mathforge-v* tag to release"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mathforge-release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: all_aiml_projects/1_MathForge
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: all_aiml_projects/1_MathForge/requirements-ci.txt
+      - name: Validate release tag and package version
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$RELEASE_TAG" =~ ^mathforge-v[0-9]+(\.[0-9]+){2}([a-zA-Z0-9.+-]*)?$ ]]; then
+            echo "Release tag must use the mathforge-v<version> convention; received: $RELEASE_TAG" >&2
+            exit 1
+          fi
+          if ! git rev-parse --verify --quiet "refs/tags/$RELEASE_TAG" >/dev/null; then
+            echo "Required existing tag was not found: $RELEASE_TAG" >&2
+            exit 1
+          fi
+          if [[ "$(git cat-file -t "refs/tags/$RELEASE_TAG")" != "tag" ]]; then
+            echo "Release tag must be annotated: $RELEASE_TAG" >&2
+            exit 1
+          fi
+          git checkout --detach "$RELEASE_TAG"
+          PACKAGE_VERSION="$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")"
+          if [[ "$RELEASE_TAG" != "mathforge-v$PACKAGE_VERSION" ]]; then
+            echo "Tag $RELEASE_TAG does not match pyproject.toml version $PACKAGE_VERSION" >&2
+            exit 1
+          fi
+      - name: Install package and pinned checks
+        run: |
+          python -m pip install -r requirements-ci.txt
+          python -m pip install --no-build-isolation -e .
+      - name: Release quality gate
+        run: |
+          python -m pytest
+          python -m ruff check src tests scripts benchmarks
+          python -m mypy src
+          python scripts/validate_examples.py
+          python scripts/api_coverage.py --check
+          zensical build --clean --strict
+      - name: Build and verify distributions
+        run: |
+          python -m build --no-isolation
+          python scripts/verify_distribution.py dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mathforge-release-distributions
+          path: all_aiml_projects/1_MathForge/dist/*
+          if-no-files-found: error
+      - name: Refuse duplicate GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" --json id >/dev/null 2>&1; then
+            echo "A GitHub Release already exists for $RELEASE_TAG; refusing to create a duplicate." >&2
+            exit 1
+          fi
+      - name: Create GitHub release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: gh release create "$RELEASE_TAG" dist/* --generate-notes --title "$RELEASE_TAG"

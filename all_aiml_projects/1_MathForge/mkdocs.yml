@@ -113,9 +113,11 @@ nav:
       - Testing: development/testing.md
       - Code quality: development/code-quality.md
       - Release process: development/release-process.md
+      - Versioned documentation: development/versioned-documentation.md
   - About:
       - Architecture: about/architecture.md
       - Project goals: about/project-goals.md
       - Changelog: about/changelog.md
       - License: about/license.md
+      - API coverage: about/api-coverage.md
       - FAQ: about/faq.md

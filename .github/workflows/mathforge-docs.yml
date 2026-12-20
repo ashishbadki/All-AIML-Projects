@@ -1,4 +1,4 @@
-name: MathForge documentation
+﻿name: MathForge documentation
 
 on:
   push:
@@ -28,7 +28,7 @@ jobs:
         working-directory: all_aiml_projects/1_MathForge
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - uses: actions/configure-pages@v6

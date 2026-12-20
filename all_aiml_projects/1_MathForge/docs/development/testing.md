@@ -14,6 +14,13 @@ Run a focused test while developing a module:
 
 The suite contains example-based and property-based tests, numerical tolerances, invalid-input cases, and malformed compression data. Tests are evidence for specified behavior, not proof that an iterative algorithm will converge on arbitrary inputs.
 
+The repository also verifies a curated, safe set of documented public-API examples instead of executing arbitrary Markdown code blocks:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\validate_examples.py
+.\.venv\Scripts\python.exe scripts\api_coverage.py --check
+```
+
 Build documentation before submitting documentation changes:
 
 ```powershell

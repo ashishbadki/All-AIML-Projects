@@ -3,7 +3,7 @@
 The declared development checks are Ruff and mypy:
 
 ```powershell
-.\.venv\Scripts\python.exe -m ruff check src tests
+.\.venv\Scripts\python.exe -m ruff check src tests scripts benchmarks
 .\.venv\Scripts\python.exe -m mypy src
 ```
 

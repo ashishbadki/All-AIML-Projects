@@ -1,6 +1,6 @@
 # MathForge v1.0.0 final QA report
 
-Date: 2026-12-19
+Date: 2026-12-20
 
 ## Verification summary
 
@@ -8,9 +8,9 @@ The final quality gate was run with the workspace virtual environment on
 Python 3.13.17:
 
 ```text
-673 passed in 3.61s
+677 passed in 3.85s
 All checks passed!
-Success: no issues found in 35 source files
+Success: no issues found in 34 source files
 No broken requirements found.
 ```
 
@@ -18,8 +18,13 @@ The exact commands were:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest
-.\.venv\Scripts\python.exe -m ruff check src tests
+.\.venv\Scripts\python.exe -m ruff check src tests scripts benchmarks
 .\.venv\Scripts\python.exe -m mypy src
+.\.venv\Scripts\python.exe scripts\validate_examples.py
+.\.venv\Scripts\python.exe scripts\api_coverage.py --check
+.\.venv\Scripts\zensical.exe build --clean --strict
+.\.venv\Scripts\python.exe -m build
+.\.venv\Scripts\python.exe scripts\verify_distribution.py dist
 .\.venv\Scripts\python.exe -m pip check
 ```
 
@@ -66,7 +71,7 @@ The following release documentation was added or completed:
 
 ## Tests and coverage
 
-`pytest` collected and passed **673 tests**. This includes four new
+`pytest` collected and passed **677 tests**. This includes four new
 Hypothesis-based property tests in `tests/unit/test_release_properties.py`.
 
 No coverage-report command was run during this QA pass, so no line or branch
@@ -77,8 +82,10 @@ coverage percentage is reported here.
 | Check | Actual result |
 | --- | --- |
 | Ruff | `All checks passed!` |
-| Mypy | `Success: no issues found in 35 source files` |
-| Installed dependency consistency | `No broken requirements found.` |
+| Mypy | `Success: no issues found in 34 source files` |
+| Curated documentation examples | `Validated 12 curated public API documentation examples.` |
+| Module-level API reference coverage | `226 / 226` public items belong to modules with an API reference; docstring coverage is separately `226 / 226` |
+| Strict documentation build | `No issues found` |
 
 ## Package build and installation
 
@@ -96,23 +103,24 @@ Produced artifacts:
 
 | Artifact | Size |
 | --- | ---: |
-| `dist/mathforge-1.0.0-py3-none-any.whl` | 73,002 bytes |
-| `dist/mathforge-1.0.0.tar.gz` | 63,522 bytes |
+| `dist/mathforge-1.0.0-py3-none-any.whl` | 74,581 bytes |
+| `dist/mathforge-1.0.0.tar.gz` | 66,304 bytes |
 
-Archive inspection verified 35 source modules in the sdist, 40 wheel entries,
-the presence of the new scientific-computing modules, and no tests, build
-directories, or virtual environments in the source distribution.
+Archive inspection verified the package metadata, Python requirement, project
+URLs, MIT license expression and text, package root, and exclusion of generated
+bytecode, virtual environments, caches, build output, and documentation-site
+output from distribution artifacts.
 
 The wheel was installed offline in a new temporary virtual environment with:
 
 ```powershell
-pip install --no-index --no-deps dist\mathforge-1.0.0-py3-none-any.whl
+python scripts\verify_distribution.py dist
 ```
 
-That installation reported `Successfully installed mathforge-1.0.0`. Version
-metadata, package imports, matrix/vector operations, FFT, RK4 smoke checks,
-and `pip check` all passed. The temporary environment was removed after the
-check.
+That verification installs the wheel with `--no-index --no-deps` in a new
+temporary virtual environment. Version metadata, package imports,
+matrix/vector operations, FFT, and RK4 smoke checks all passed; the temporary
+environment was removed after the check.
 
 ## Remaining limitations
 

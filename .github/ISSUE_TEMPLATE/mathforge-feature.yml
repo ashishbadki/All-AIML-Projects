@@ -1,0 +1,36 @@
+name: MathForge feature request
+description: Propose an in-scope scientific-computing improvement.
+title: "[MathForge feature]: "
+labels: ["enhancement", "mathforge"]
+body:
+  - type: markdown
+    attributes:
+      value: "MathForge is a pure-Python scientific-computing library. Please do not propose machine-learning features in this form."
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: Describe the mathematical or developer problem being solved.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed API and behavior
+      description: Include possible import paths, validation rules, and an example. This is a proposal, not a commitment.
+    validations:
+      required: true
+  - type: textarea
+    id: numerical
+    attributes:
+      label: Mathematical and numerical considerations
+      description: State assumptions, edge cases, complexity, and known alternatives where relevant.
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I checked that this is not already documented or tracked.
+          required: true
+        - label: I understand core implementations must not require NumPy, SciPy, or scikit-learn.
+          required: true

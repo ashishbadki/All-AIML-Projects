@@ -13,6 +13,10 @@ site/
 
 # Testing
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.cache/
 .coverage
 htmlcov/
 

@@ -1,0 +1,51 @@
+name: MathForge bug report
+description: Report a reproducible defect in MathForge.
+title: "[MathForge bug]: "
+labels: ["bug", "mathforge"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you for helping improve MathForge. Do not report security vulnerabilities here; use the repository's private security reporting path."
+  - type: input
+    id: version
+    attributes:
+      label: MathForge version or commit
+      placeholder: "1.0.0 or abc1234"
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version and operating system
+      placeholder: "Python 3.13.17 on Windows 11"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Linear algebra
+        - Calculus
+        - Numerical analysis or optimization
+        - Statistics or probability
+        - Interpolation, geometry, ODEs, or signal processing
+        - Information theory or compression
+        - Packaging or documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproducible example
+      description: Include code, input values, and the exact command where possible.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
