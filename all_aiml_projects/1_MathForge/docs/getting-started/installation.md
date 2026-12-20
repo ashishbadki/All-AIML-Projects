@@ -22,11 +22,11 @@ For contributors, install the development tools declared in `pyproject.toml`:
 
 ## Install from the repository
 
-The Git remote configured for this checkout is [`ashishbadki/All-AIML-Projects`](https://github.com/ashishbadki/All-AIML-Projects). Clone it and install from its MathForge subdirectory:
+The Git remote configured for this checkout is [`ashishbadki/ashishbadki.github.io`](https://github.com/ashishbadki/ashishbadki.github.io). Clone it and install from its MathForge subdirectory:
 
 ```powershell
-git clone https://github.com/ashishbadki/All-AIML-Projects.git
-Set-Location All-AIML-Projects\all_aiml_projects\1_MathForge
+git clone https://github.com/ashishbadki/ashishbadki.github.io.git
+Set-Location ashishbadki.github.io\all_aiml_projects\1_MathForge
 python -m pip install -e .
 ```
 

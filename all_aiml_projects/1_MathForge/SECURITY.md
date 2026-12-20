@@ -11,7 +11,7 @@ Support status describes the line maintainers should assess; it is not a guarant
 
 ## Reporting a vulnerability
 
-Do not open a public issue for a suspected security vulnerability. Use the repository's [private security advisory reporting](https://github.com/ashishbadki/All-AIML-Projects/security/advisories/new) facility when it is enabled. Include the affected version, reproduction steps, impact, and any suggested mitigation.
+Do not open a public issue for a suspected security vulnerability. Use the repository's [private security advisory reporting](https://github.com/ashishbadki/ashishbadki.github.io/security/advisories/new) facility when it is enabled. Include the affected version, reproduction steps, impact, and any suggested mitigation.
 
 If private reporting is unavailable, contact a repository maintainer through the repository's GitHub contact channels and request a private reporting route. Do not include exploit details in a public issue.
 

@@ -14,7 +14,7 @@ The project uses a `src` layout. Library code is in `src/mathforge`, tests are i
 
 ## Workflow
 
-1. Fork [the repository](https://github.com/ashishbadki/All-AIML-Projects) and clone your fork.
+1. Fork [the repository](https://github.com/ashishbadki/ashishbadki.github.io) and clone your fork.
 2. Create a focused branch, such as `fix/rk4-step-validation` or `docs/statistics-example`.
 3. Make a small, reviewable change with tests and documentation when user-visible behavior changes.
 4. Run the checks below before opening a pull request.

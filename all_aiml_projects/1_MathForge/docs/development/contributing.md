@@ -2,7 +2,7 @@
 
 Contributions should preserve MathForge's core principles: mathematical correctness, clear Python architecture, validation, tests, and educational documentation.
 
-1. Fork the [repository](https://github.com/ashishbadki/All-AIML-Projects) and clone your fork.
+1. Fork the [repository](https://github.com/ashishbadki/ashishbadki.github.io) and clone your fork.
 2. Create a focused branch, for example `docs/interpolation-guide` or `fix/qr-validation`.
 3. Follow the [development setup](development-setup.md).
 4. Add focused tests for behavior and edge cases; retain existing public imports unless a change is explicitly versioned.

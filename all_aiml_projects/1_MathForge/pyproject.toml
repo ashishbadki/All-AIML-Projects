@@ -17,9 +17,9 @@ authors = [
 dependencies = []
 
 [project.urls]
-Repository = "https://github.com/ashishbadki/All-AIML-Projects"
-Issues = "https://github.com/ashishbadki/All-AIML-Projects/issues"
-Changelog = "https://github.com/ashishbadki/All-AIML-Projects/blob/main/all_aiml_projects/1_MathForge/CHANGELOG.md"
+Repository = "https://github.com/ashishbadki/ashishbadki.github.io"
+Issues = "https://github.com/ashishbadki/ashishbadki.github.io/issues"
+Changelog = "https://github.com/ashishbadki/ashishbadki.github.io/blob/main/all_aiml_projects/1_MathForge/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = [

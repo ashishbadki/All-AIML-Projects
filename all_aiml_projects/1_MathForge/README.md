@@ -4,12 +4,12 @@
 
 MathForge is a pure-Python mathematics and scientific-computing library. Its core implementations use the standard library only; it does not depend on NumPy, SciPy, or machine-learning frameworks. Version 1.0.0 requires Python 3.11 or later.
 
-The documentation source and deployment workflow live in this project. Build the website locally with `zensical serve`; the GitHub Pages workflow publishes it after GitHub Pages is configured to use GitHub Actions. The repository is [ashishbadki/All-AIML-Projects](https://github.com/ashishbadki/All-AIML-Projects).
+The documentation source and deployment workflow live in this project. Build the website locally with `zensical serve`; the GitHub Pages workflow publishes it after GitHub Pages is configured to use GitHub Actions. The repository is [ashishbadki/ashishbadki.github.io](https://github.com/ashishbadki/ashishbadki.github.io).
 
 ## Documentation
 
 - [Read the documentation in this checkout](docs/index.md)
-- [Browse the documentation source on GitHub](https://github.com/ashishbadki/All-AIML-Projects/tree/main/all_aiml_projects/1_MathForge/docs)
+- [Browse the documentation source on GitHub](https://github.com/ashishbadki/ashishbadki.github.io/tree/main/all_aiml_projects/1_MathForge/docs)
 
 The Pages deployment target is configured, but this README deliberately does not claim a live Pages URL before the workflow has run successfully.
 
@@ -18,8 +18,8 @@ The Pages deployment target is configured, but this README deliberately does not
 The repository does not establish that a PyPI package has been published. Install a checkout in editable mode:
 
 ```powershell
-git clone https://github.com/ashishbadki/All-AIML-Projects.git
-Set-Location All-AIML-Projects\all_aiml_projects\1_MathForge
+git clone https://github.com/ashishbadki/ashishbadki.github.io.git
+Set-Location ashishbadki.github.io\all_aiml_projects\1_MathForge
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m ruff check src tests scripts benchmarks
 ```

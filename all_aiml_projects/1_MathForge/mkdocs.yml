@@ -1,8 +1,8 @@
 site_name: MathForge
 site_description: Pure-Python mathematics and scientific computing
-site_url: https://ashishbadki.github.io/All-AIML-Projects/
-repo_url: https://github.com/ashishbadki/All-AIML-Projects
-repo_name: ashishbadki/All-AIML-Projects
+site_url: https://ashishbadki.github.io/
+repo_url: https://github.com/ashishbadki/ashishbadki.github.io
+repo_name: ashishbadki/ashishbadki.github.io
 edit_uri: edit/main/all_aiml_projects/1_MathForge/
 
 theme:

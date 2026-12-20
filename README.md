@@ -1,4 +1,4 @@
-# All-AIML-Projects
+# Ashish Badki — AI & Software Engineering Projects
 
 **A Comprehensive Journey into Artificial Intelligence, Machine Learning, Mathematics, and Software Engineering.**
 
@@ -45,7 +45,7 @@ Each project has its own dedicated directory and README containing its objective
 
 | # | Project | Description | Status |
 |---|---|---|---|
-| 01 | MathForge | Building a scientific computing and machine learning library from scratch using pure Python. | In Progress |
+| 01 | MathForge | Building a pure-Python scientific computing library from scratch. | Completed — v1.0.0 |
 | 02 | Production-Grade Intelligent Data & ML Platform | Designing an end-to-end data and machine learning platform with production-oriented engineering practices. | Planned |
 
 *More projects will be added as the learning journey progresses.*
@@ -89,7 +89,7 @@ Each project has its own dedicated directory and README containing its objective
 ## 📁 Repository Structure
 
 ```text
-All-AIML-Projects/
+ashishbadki.github.io/
 │
 ├── README.md
 │
@@ -97,8 +97,9 @@ All-AIML-Projects/
     │
     ├── 1_MathForge/
     │   ├── README.md
-    │   ├── mathforge/
+    │   ├── src/
     │   ├── tests/
+    │   ├── docs/
     │   └── pyproject.toml
     │
     ├── 2_Intelligent_Data_ML_Platform/
